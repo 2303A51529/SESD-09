@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-WARNING">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnHub - Your E-Learning Platform</title>
+    <style>
+        /* --- 1. Global Reset & Variables --- */
+        :root {
+            --primary-color: #0052cc; /* A strong, professional blue */
+            --secondary-color: #0065ff;
+            --accent-color: #fdd017; /* A bright, attention-grabbing yellow */
+            --text-dark: #333;
+            --text-light: #f4f4f4;
+            --bg-light: #ffffff;
+            --bg-grey: #f9f9f9;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        h1, h2, h3 {
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        h1 { font-size: 3rem; }
+        h2 { font-size: 2.2rem; color: var(--primary-color); }
+        p { margin-bottom: 1rem; }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* --- 2. Utility Classes --- */
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.8rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: var(--bg-light);
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--bg-grey);
+        }
+
+        /* --- 3. Navigation Bar --- */
+        .navbar {
+            background: var(--bg-light);
+            border-bottom: 1px solid #eee;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .navbar .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .navbar .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .navbar .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .navbar .nav-auth .btn {
+            margin-left: 0.5rem;
+        }
+
+        .nav-toggle {
+            display: none; /* Hidden on desktop */
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* --- 4. Hero Section --- */
+        .hero {
+            background: var(--bg-grey);
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            color: var(--text-dark);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 2rem auto;
+        }
+
+        .hero .btn-primary {
+            background-color: var(--accent-color);
+            color: var(--text-dark);
+        }
+        .hero .btn-primary:hover {
+            background-color: #f7c500;
+        }
+
+        /* --- 5. Features Section --- */
+        .features {
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .features .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-item {
+            background: var(--bg-light);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-item .icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .feature-item h3 {
+            font-size: 1.3rem;
+            color: var(--text-dark);
+        }
+
+        /* --- 6. Course Catalog Section --- */
+        .courses {
+            padding: 4rem 0;
+            background: var(--bg-grey);
+        }
+        
+        .courses h2 {
+            text-align: center;
+        }
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .course-card {
+            background: var(--bg-light);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .course-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .course-card-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .course-card-content h3 {
+            font-size: 1.2rem;
+        }
+
+        .course-card-content .instructor {
+            font-size: 0.9rem;
+            color: #777;
+            margin-bottom: 1rem;
+        }
+        
+        .course-card-content .btn {
+            margin-top: auto;
+            text-align: center;
+        }
+
+        /* --- 7. Footer --- */
+        .footer {
+            background: var(--text-dark);
+            color: var(--text-light);
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .footer p {
+            margin: 0;
+        }
+
+        /* --- 8. Responsive (Mobile) --- */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.8rem; }
+
+            .navbar .nav-links,
+            .navbar .nav-auth {
+                display: none; /* Hide links by default on mobile */
+                flex-direction: column;
+                width: 100%;
+                text-align: center;
+                background: var(--bg-light);
+                position: absolute;
+                top: 60px; /* Position below navbar */
+                left: 0;
+                padding: 1rem 0;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            }
+            
+            .navbar .nav-links.active,
+            .navbar .nav-auth.active {
+                display: flex; /* Show when toggled */
+            }
+            
+            .navbar .nav-links li {
+                padding: 0.5rem 0;
+            }
+            
+            .navbar .nav-auth {
+                top: 200px; /* Position below the links */
+                gap: 0.5rem;
+            }
+
+            .nav-toggle {
+                display: block; /* Show hamburger icon */
+            }
+
+            .features .features-grid,
+            .course-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="logo">LearnHub</a>
+            
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#">For Instructors</a></li>
+            </ul>
+
+            <div class="nav-auth" id="nav-auth">
+                <a href="#" class="btn btn-secondary">Log In</a>
+                <a href="#" class="btn btn-primary">Sign Up</a>
+            </div>
+
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+                &#9776; <!-- Hamburger Icon -->
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="container">
+            <h1>Unlock Your Potential</h1>
+            <p>Join thousands of learners on LearnHub. Get unlimited access to top courses in development, design, business, and more.</p>
+            <a href="#" class="btn btn-primary btn-large">Get Started for Free</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Features Section -->
+        <section id="features" class="features">
+            <div class="container">
+                <h2>Why LearnHub?</h2>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="icon">🎓</div>
+                        <h3>Expert Instructors</h3>
+                        <p>Learn from industry experts who are passionate about teaching.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="icon">💻</div>
+                        <h3>Flexible Learning</h3>
+                        <p>Learn at your own pace, anytime, anywhere. Access on desktop, mobile, or tablet.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="icon">📄</div>
+                        <h3>Get Certified</h3>
+                        <p>Earn shareable certificates for every course you complete.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Course Catalog Section -->
+        <section id="courses" class="courses">
+            <div class="container">
+                <h2>Explore Our Top Courses</h2>
+                <div class="course-grid">
+                    <!-- Course Card 1: Added .enroll-btn and data attributes -->
+                    <div class="course-card">
+                        <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzOTAwOTB8MHwxfHNlYXJjaHwxfHxKYXZhU2NyaXB0JTIwY29kaW5nfGVufDB8fHx8MTY5Nzc4NzQ0Mnww&ixlib=rb-4.0.3&q=80&w=400" alt="JavaScript Course">
+                        <div class="course-card-content">
+                            <h3>The Complete JavaScript Masterclass</h3>
+                            <span class="instructor">By Jane Doe</span>
+                            <p>Go from beginner to expert in JavaScript. Learn ES6, async/await, and build real projects.</p>
+                            <a href="#" class="btn btn-primary enroll-btn" 
+                               data-course-title="The Complete JavaScript Masterclass"
+                               data-lessons='["1. Introduction to JavaScript", "2. Variables and Data Types", "3. Functions and Scope", "4. DOM Manipulation", "5. Final Project: Build a To-Do App"]'>
+                               Enroll Now
+                            </a>
+                        </div>
+                    </div>
+                    <!-- Course Card 2: Added .enroll-btn and data attributes -->
+                    <div class="course-card">
+                        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzOTAwOTB8MHwxfHNlYXJjaHwxfHxSZWFjdCUyMHdlYiUyMGRldmVsb3BtZW50fGVufDB8fHx8MTY5Nzc4NzQ0Mnww&ixlib=rb-4.0.3&q=80&w=400" alt="React Course">
+                        <div class="course-card-content">
+                            <h3>Modern React with Hooks & Redux</h3>
+                            <span class="instructor">By John Smith</span>
+                            <p>Build powerful, fast, and scalable web applications with the most popular React framework.</p>
+                            <a href="#" class="btn btn-primary enroll-btn"
+                               data-course-title="Modern React with Hooks & Redux"
+                               data-lessons='["1. What is React?", "2. Components and Props", "3. State and Lifecycle", "4. Handling Events", "5. Understanding Hooks (useState, useEffect)", "6. State Management with Redux"]'>
+                               Enroll Now
+                            </a>
+                        </div>
+                    </div>
+                    <!-- Course Card 3: Added .enroll-btn and data attributes -->
+                    <div class="course-card">
+                        <img src="https://images.unsplash.com/photo-1555949963-ff980e87585b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzOTAwOTB8MHwxfHNlYXJjaHwxfHxQeXRob24lMjBkYXRhJTIwc2NpZW5jZXxlbnwwfHx8fDE2OTc3ODc0NDN8MA&ixlib=rb-4.0.3&q=80&w=400" alt="Python Course">
+                        <div class="course-card-content">
+                            <h3>Python for Data Science A-Z</h3>
+                            <span class="instructor">By Alex Johnson</span>
+                            <p>Master data analysis, visualization, and machine learning with Python, Pandas, and Scikit-learn.</p>
+                            <a href="#" class="btn btn-primary enroll-btn"
+                               data-course-title="Python for Data Science A-Z"
+                               data-lessons='["1. Python Basics for Data Science", "2. NumPy for Array Manipulation", "3. Pandas for Data Analysis", "4. Matplotlib for Data Visualization", "5. Introduction to Machine Learning"]'>
+                               Enroll Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 LearnHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple JavaScript for mobile navigation toggle
+        const navToggle = document.getElementById('nav-toggle');
+        const navLinks = document.getElementById('nav-links');
+        const navAuth = document.getElementById('nav-auth');
+
+        navToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            navAuth.classList.toggle('active');
+        });
+
+        // --- NEW JAVASCRIPT FOR COURSE LESSONS ---
+
+        // 1. Find all the "Enroll Now" buttons
+        const enrollButtons = document.querySelectorAll('.enroll-btn');
+
+        // 2. Add a click event listener to each button
+        enrollButtons.forEach(button => {
+            button.addEventListener('click', (event) => {
+                // 3. Prevent the default link behavior
+                event.preventDefault();
+
+                // 4. Get the course data from the button's "data-" attributes
+                const title = event.target.dataset.courseTitle;
+                const lessonsData = event.target.dataset.lessons;
+                
+                // 5. Parse the lessons string (it's JSON) into a real array
+                const lessons = JSON.parse(lessonsData);
+
+                // 6. Build the list of lessons as an HTML string
+                let lessonHtmlList = '';
+                lessons.forEach(lesson => {
+                    lessonHtmlList += `<li>${lesson}</li>`;
+                });
+
+                // 7. Create the complete HTML for the new tab
+                const newPageHtml = `
+                    <!DOCTYPE html>
+                    <html lang="en">
+                    <head>
+                        <meta charset="UTF-8">
+                        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                        <title>${title}</title>
+                        <style>
+                            body {
+                                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+                                line-height: 1.6;
+                                background-color: #f9f9f9;
+                                color: #333;
+                                padding: 2rem;
+                            }
+                            .container {
+                                max-width: 800px;
+                                margin: 0 auto;
+                                background-color: #fff;
+                                border-radius: 8px;
+                                padding: 2rem;
+                                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+                            }
+                            h1 {
+                                color: #0052cc;
+                                margin-bottom: 0.5rem;
+                            }
+                            h2 {
+                                border-bottom: 2px solid #eee;
+                                padding-bottom: 0.5rem;
+                                margin-top: 2rem;
+                            }
+                            ul {
+                                list-style-type: none;
+                                padding-left: 0;
+                            }
+                            li {
+                                background-color: #f4f4f4;
+                                padding: 0.8rem;
+                                margin-bottom: 0.5rem;
+                                border-radius: 5px;
+                                border-left: 4px solid #0052cc;
+                                transition: background-color 0.3s;
+                            }
+                            li:hover {
+                                background-color: #e9e9e9;
+                            }
+                        </style>
+                    </head>
+                    <body>
+                        <div class="container">
+                            <h1>${title}</h1>
+                            <p>Welcome to your course! Here are the lessons for this module. Click to start learning.</p>
+                            <h2>Course Lessons</h2>
+                            <ul>
+                                ${lessonHtmlList}
+                            </ul>
+                        </div>
+                    </body>
+                    </html>
+                `;
+
+                // 8. Open a new tab and write the HTML to it
+                const newTab = window.open();
+                newTab.document.write(newPageHtml);
+                newTab.document.close();
+            });
+        });
+    </script>
+
+</body>
+</html>
